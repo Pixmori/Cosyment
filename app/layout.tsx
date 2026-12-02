@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import "./globals.css";
+export const metadata: Metadata = { metadataBase: new URL("https://cosyment.com"), title: { default: "Cosyment — Independent Builder", template: "%s · Cosyment" }, description: "The personal home of an independent developer building useful products, thoughtful software, and ideas for the web.", keywords: ["Cosyment","indie maker","independent developer","Android","AI products","software"], openGraph: { title: "Cosyment — Build with intent.", description: "Independent thinking. Useful products. Continuous shipping.", siteName: "Cosyment", type: "website" }, twitter: { card: "summary_large_image", title: "Cosyment — Build with intent.", description: "Independent thinking. Useful products. Continuous shipping." }, icons: { icon: "/icon.svg" } };
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en"><body>{children}</body></html>; }
