@@ -89,7 +89,7 @@ cd Cosyment
 ### 2. Install dependencies
 
 ~~~bash
-npm install
+npm ci
 ~~~
 
 ### 3. Start the development server
@@ -182,7 +182,7 @@ The production site is hosted on Vercel.
 2. Select **Next.js** as the framework preset.
 3. Set the production branch to dev (or change it to the branch you use for releases).
 4. Keep the default build settings:
-   - Install command: npm install
+   - Install command: npm ci
    - Build command: npm run build
    - Output directory: Next.js default
 5. Deploy.
