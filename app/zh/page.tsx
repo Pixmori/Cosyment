@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HomePage from "../_components/home-page";
 
-const title = "Cosyment | Pixmori – 独立开发者与开源项目";
+const title = "Pixmori – 独立开发者与开源项目";
 const description = "了解 Pixmori 的独立软件项目：Android 与 Flutter 应用、Kotlin 与 TypeScript 开发、Modelify AI 产品及开源工具。";
 
 export const metadata: Metadata = {
