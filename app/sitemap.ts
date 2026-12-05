@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "./_lib/blog";
 import { projects } from "./_lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -47,5 +48,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   ]);
 
-  return [...homePages, ...projectPages];
+  const blogPages: MetadataRoute.Sitemap = [
+    {
+      url: "https://cosyment.com/blog",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+      alternates: { languages: { en: "https://cosyment.com/blog", "zh-CN": "https://cosyment.com/zh/blog" } }
+    },
+    {
+      url: "https://cosyment.com/zh/blog",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: { languages: { en: "https://cosyment.com/blog", "zh-CN": "https://cosyment.com/zh/blog" } }
+    },
+    ...getPosts("en").flatMap(({ slug, date }) => [
+      {
+        url: `https://cosyment.com/blog/${slug}`,
+        lastModified: new Date(`${date}T12:00:00Z`),
+        changeFrequency: "yearly" as const,
+        priority: 0.75,
+        alternates: {
+          languages: {
+            en: `https://cosyment.com/blog/${slug}`,
+            "zh-CN": `https://cosyment.com/zh/blog/${slug}`
+          }
+        }
+      },
+      {
+        url: `https://cosyment.com/zh/blog/${slug}`,
+        lastModified: new Date(`${date}T12:00:00Z`),
+        changeFrequency: "yearly" as const,
+        priority: 0.7,
+        alternates: {
+          languages: {
+            en: `https://cosyment.com/blog/${slug}`,
+            "zh-CN": `https://cosyment.com/zh/blog/${slug}`
+          }
+        }
+      }
+    ])
+  ];
+
+  return [...homePages, ...projectPages, ...blogPages];
 }
