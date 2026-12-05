@@ -117,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tubesavely-web",
-    title: "TubeSavely Web",
+    title: "TubeSavely-Web",
     category: { en: "WEB · FRONTEND", zh: "WEB · 前端" },
     status: { en: "LIVE · OPEN SOURCE", zh: "已上线 · 开源" },
     stack: { en: ["Vue 3", "TypeScript", "Vite", "Pinia"], zh: ["Vue 3", "TypeScript", "Vite", "Pinia"] },
@@ -152,7 +152,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tubesavely-backend",
-    title: "TubeSavely Backend",
+    title: "TubeSavely-Backend",
     category: { en: "BACKEND · API", zh: "后端 · API" },
     status: { en: "PUBLIC REPOSITORY", zh: "公开仓库" },
     stack: { en: ["Python 3.13", "FastAPI", "yt-dlp", "MySQL", "Redis", "Docker"], zh: ["Python 3.13", "FastAPI", "yt-dlp", "MySQL", "Redis", "Docker"] },
