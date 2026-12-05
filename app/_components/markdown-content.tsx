@@ -106,8 +106,10 @@ export default function MarkdownContent({ content }: { content: string }) {
         items.push(lines[index].trim().replace(pattern, ""));
         index += 1;
       }
-      const List = ordered ? "ol" : "ul";
-      blocks.push(<List key={blocks.length}>{items.map((item, itemIndex) => <li key={itemIndex}>{inline(item)}</li>)}</List>);
+      const renderedItems = items.map((item, itemIndex) => <li key={itemIndex}>{inline(item)}</li>);
+      blocks.push(ordered
+        ? <ol key={blocks.length}>{renderedItems}</ol>
+        : <ul key={blocks.length}>{renderedItems}</ul>);
       continue;
     }
 
