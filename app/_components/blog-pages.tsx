@@ -3,7 +3,7 @@ import type { BlogLocale, BlogPost } from "../_lib/blog";
 import MarkdownContent from "./markdown-content";
 
 function formatDate(date: string, locale: BlogLocale): string {
-  const value = new Date(`${date}T12:00:00:00Z`);
+  const value = new Date(`${date}T12:00:00Z`);
   return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
     year: "numeric",
     month: locale === "zh" ? "long" : "short",
