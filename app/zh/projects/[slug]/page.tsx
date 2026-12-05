@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const title = `${project.title} | Cosyment`;
+  const title = project.title;
+  const socialTitle = `${project.title} | Cosyment`;
   const description = project.summary.zh;
   return {
     title,
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         "zh-CN": `https://cosyment.com/zh/projects/${slug}`
       }
     },
-    openGraph: { title, description, url: `/zh/projects/${slug}`, locale: "zh_CN", type: "article" },
-    twitter: { card: "summary_large_image", title, description, images: ["/social-card"] }
+    openGraph: { title: socialTitle, description, url: `/zh/projects/${slug}`, locale: "zh_CN", type: "article" },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: ["/social-card"] }
   };
 }
 
