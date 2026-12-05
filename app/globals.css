@@ -30,3 +30,55 @@
 .hero-bottom{position:relative;inset:auto;width:100%;margin-top:auto;padding-top:48px;flex-shrink:0;gap:16px;z-index:2}
 .primary-link{padding-bottom:10px}
 @media(max-width:640px){.hero{padding-bottom:28px}.hero-bottom{padding-top:36px;gap:10px}}
+
+
+/* Localized project detail pages */
+.detail-page{min-height:100vh;background:var(--bg)}
+.detail-topbar{position:relative}
+.detail-nav{display:flex;align-items:center;gap:28px;font:10px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.detail-nav a:hover,.detail-breadcrumb a:hover{color:#718c31}
+.detail-shell{max-width:1120px;margin:0 auto;padding:38px 7% 90px}
+.detail-breadcrumb{display:flex;gap:12px;align-items:center;color:#888a80;font:10px var(--mono);letter-spacing:.06em}
+.detail-breadcrumb span:last-child{color:var(--ink)}
+.detail-hero{position:relative;padding:100px 0 90px;border-bottom:1px solid var(--line)}
+.detail-kicker{font:10px var(--mono);letter-spacing:.13em;color:#7c9638}
+.detail-status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#77796f;font:9px var(--mono);letter-spacing:.1em}
+.detail-status i{width:6px;height:6px;border-radius:50%;background:#9ab747}
+.detail-hero h1{font:600 clamp(58px,9vw,112px)/.98 var(--display);letter-spacing:-.075em;margin:28px 0 24px}
+.detail-hero h1 span{color:#91ad43}
+.detail-hero>p{font-size:18px;line-height:1.75;color:#66685f;max-width:720px;margin:0}
+.detail-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:38px}
+.detail-primary{display:inline-flex;align-items:center;gap:20px;padding:15px 19px;background:var(--dark);color:var(--bg);font:10px var(--mono);letter-spacing:.05em}
+.detail-primary span,.detail-secondary span{color:var(--acid)}
+.detail-secondary{font:10px var(--mono);border-bottom:1px solid var(--ink);padding:0 0 8px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.7fr);gap:12%;padding:78px 0}
+.detail-main h2{font:600 clamp(36px,5vw,54px)/1.05 var(--display);letter-spacing:-.06em;margin:42px 0 20px}
+.detail-overview{font-size:16px;line-height:1.95;color:#66685f;max-width:660px;margin:0}
+.detail-subsection{margin-top:65px}
+.detail-subsection ul{list-style:none;margin:25px 0 0;padding:0;border-top:1px solid var(--line)}
+.detail-subsection li{position:relative;padding:18px 8px 18px 24px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7;color:#55584e}
+.detail-subsection li:before{content:"";position:absolute;left:2px;top:27px;width:6px;height:6px;border-radius:50%;background:#9ab747}
+.detail-aside{display:flex;flex-direction:column;gap:16px}
+.detail-panel{padding:25px 24px;border:1px solid var(--line);background:#efeee8}
+.detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.detail-tags span{padding:8px 10px;background:#e2e3d9;color:#62655a;font:9px var(--mono);letter-spacing:.04em}
+.detail-repo-links{display:flex;flex-direction:column;margin-top:15px}
+.detail-repo-links a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
+.detail-repo-links a:last-child{border-bottom:0}
+.detail-repo-links a span{color:#829d3b}
+.detail-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:42px 0;border-top:1px solid var(--line)}
+.detail-bottom>div>span{font:9px var(--mono);letter-spacing:.12em;color:#7c9638}
+.detail-bottom h2{font:600 clamp(30px,4vw,46px)/1.05 var(--display);letter-spacing:-.06em;margin:13px 0 0}
+.detail-bottom>a{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;font:10px var(--mono);border-bottom:1px solid var(--ink);padding-bottom:9px}
+.detail-bottom>a span{color:#829d3b}
+.detail-footer{border-top:1px solid var(--line);padding-top:28px}
+@media(max-width:700px){
+ .detail-shell{padding:28px 6% 65px}
+ .detail-hero{padding:72px 0 62px}
+ .detail-hero>p{font-size:15px}
+ .detail-grid{grid-template-columns:1fr;gap:42px;padding:58px 0}
+ .detail-aside{display:grid;grid-template-columns:1fr}
+ .detail-bottom{align-items:flex-start;flex-direction:column}
+ .detail-footer{padding-top:24px}
+ .detail-nav{gap:16px;font-size:9px}
+}
