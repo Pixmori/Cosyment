@@ -82,3 +82,8 @@
  .detail-footer{padding-top:24px}
  .detail-nav{gap:16px;font-size:9px}
 }
+
+.opensource-item{display:flex;flex-direction:column;gap:10px;min-width:0}
+.opensource-item .opensource-card{height:100%}
+.opensource-detail-link{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;color:#6c8532;font:10px var(--mono);letter-spacing:.04em;border-bottom:1px solid #b5c49a;padding-bottom:4px}
+.opensource-detail-link .arrow{width:13px;height:13px;margin-left:0}
