@@ -77,7 +77,7 @@ export const projects: Project[] = [
     slug: "tubesavely-web",
     title: "TubeSavely Web",
     category: { en: "WEB · FRONTEND", zh: "WEB · 前端" },
-    status: "PUBLIC REPOSITORY",
+    status: { en: "PUBLIC REPOSITORY", zh: "公开仓库" },
     stack: { en: ["Vue 3", "TypeScript", "Vite"], zh: ["Vue 3", "TypeScript", "Vite"] },
     summary: {
       en: "A responsive browser-based interface for the TubeSavely project ecosystem.",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     slug: "mobile-products",
     title: "Mobile Products",
     category: { en: "ANDROID · FLUTTER", zh: "ANDROID · FLUTTER" },
-    status: "PUBLIC PROJECTS",
+    status: { en: "PUBLIC PROJECTS", zh: "公开项目" },
     stack: { en: ["Android", "Kotlin", "Flutter"], zh: ["Android", "Kotlin", "Flutter"] },
     summary: {
       en: "A collection of public mobile application projects and experiments.",
