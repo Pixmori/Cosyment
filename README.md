@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15.5.9-black?logo=next.js" />
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15.5.29-black?logo=next.js" />
   <img alt="React" src="https://img.shields.io/badge/React-19.1.2-149ECA?logo=react" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8+-3178C6?logo=typescript" />
   <img alt="Deployed on Vercel" src="https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel" />
@@ -48,17 +48,18 @@ The site currently introduces three areas of work:
 | --- | --- |
 | **Modelify** | AI-powered virtual try-on and product imagery for e-commerce sellers |
 | **Mobile products** | Android and Flutter applications, from product thinking to production |
-| **Small web tools** | Focused web experiments and lightweight utilities |
+| **Web tools & AI** | Open-source developer tools, web products, and AI experiments |
 
-The project list and copy are intentionally easy to update as new products and experiments take shape.
+The selected-work and open-source project lists are intentionally easy to update as new products and experiments take shape.
 
 ## Website features
 
 - **Bilingual content** — switch between English and Simplified Chinese from the navigation.
 - **Responsive layout** — designed for desktop, tablet, and mobile screens.
 - **Editorial visual style** — restrained typography, warm neutral surfaces, dark contrast, and an acid-green accent.
-- **Single-page navigation** — About, Work, Principles, and Contact sections.
-- **SEO metadata** — page title, description, keywords, Open Graph and Twitter card metadata.
+- **Single-page navigation** — About, Work, Open Source, Principles, and Contact sections.
+- **Public project directory** — direct links to selected mobile, web, backend, and AI repositories.
+- **SEO metadata** — page title, description, canonical URL, Person/ProfilePage structured data, Open Graph, and Twitter card metadata.
 - **Crawler support** — generated robots.txt and sitemap.xml routes.
 - **Lightweight frontend** — built with the Next.js App Router and no UI component framework.
 
@@ -76,7 +77,7 @@ The project list and copy are intentionally easy to update as new products and e
 
 ### Requirements
 
-- Node.js 22.x (recommended; matches the Vercel deployment runtime)
+- Node.js 26.x LTS (matches the Vercel project and CI runtime)
 - npm
 
 ### 1. Clone the repository
@@ -168,7 +169,7 @@ Edit app/globals.css. The main colors and font stacks are defined in the :root c
 
 ### Update site metadata
 
-Edit the metadata export in app/layout.tsx to change the title, description, keywords, Open Graph details, or social sharing card.
+Edit the metadata export in app/layout.tsx to change the title, description, canonical URL, structured data, Open Graph details, or social sharing card.
 
 If the canonical domain changes, update the metadataBase URL and the site URLs in app/robots.ts and app/sitemap.ts as well.
 
