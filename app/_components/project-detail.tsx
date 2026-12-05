@@ -54,7 +54,7 @@ export default function ProjectDetail({ project, locale }: { project: Project; l
             </div>
             <div className="detail-panel">
               <div className="section-kicker"><span>04</span>{text.links}</div>
-              <div className="detail-repo-links">{project.links.map((link) => <a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label}<span>↗</span></a>)}</div>
+              <div className="detail-repo-links">{project.links.map((link) => <a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label[locale]}<span>↗</span></a>)}</div>
             </div>
           </aside>
         </section>
