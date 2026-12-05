@@ -97,7 +97,7 @@ export const projects: Project[] = [
     slug: "tubesavely-server",
     title: "TubeSavely Server",
     category: { en: "BACKEND · API", zh: "后端 · API" },
-    status: "PUBLIC REPOSITORY",
+    status: { en: "PUBLIC REPOSITORY", zh: "公开仓库" },
     stack: { en: ["Python", "FastAPI"], zh: ["Python", "FastAPI"] },
     summary: {
       en: "The backend API for media parsing, task processing, accounts, and delivery workflows.",
