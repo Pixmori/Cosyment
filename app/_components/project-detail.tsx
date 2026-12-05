@@ -28,12 +28,12 @@ export default function ProjectDetail({ project, locale }: { project: Project; l
       <div className="detail-shell">
         <div className="detail-breadcrumb"><Link href={homeHref}>{text.back}</Link><span>/</span><span>{project.title}</span></div>
         <section className="detail-hero">
-          <div className="detail-kicker">{project.category}</div>
-          <div className="detail-status"><i />{project.status}</div>
+          <div className="detail-kicker">{project.category[locale]}</div>
+          <div className="detail-status"><i />{project.status[locale]}</div>
           <h1>{project.title}<span>.</span></h1>
           <p>{project.summary[locale]}</p>
           <div className="detail-hero-actions">
-            {project.links.map((link) => <a className="detail-primary" href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label}<span>↗</span></a>)}
+            {project.links.map((link) => <a className="detail-primary" href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label[locale]}<span>↗</span></a>)}
             <Link className="detail-secondary" href={homeHref}>{text.home}</Link>
           </div>
         </section>
@@ -50,7 +50,7 @@ export default function ProjectDetail({ project, locale }: { project: Project; l
           <aside className="detail-aside">
             <div className="detail-panel">
               <div className="section-kicker"><span>03</span>{text.stack}</div>
-              <div className="detail-tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+              <div className="detail-tags">{project.stack[locale].map((item) => <span key={item}>{item}</span>)}</div>
             </div>
             <div className="detail-panel">
               <div className="section-kicker"><span>04</span>{text.links}</div>
