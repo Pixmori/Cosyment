@@ -14,6 +14,8 @@ function inline(text: string): ReactNode[] {
     }
     const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
+      const safeHref = /^(https?:\/\/|\/|#)/.test(link[2]);
+      if (!safeHref) return link[1];
       const external = /^https?:\/\//.test(link[2]);
       return <a key={index} href={link[2]} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{link[1]}</a>;
     }
