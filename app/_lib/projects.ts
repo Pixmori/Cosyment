@@ -196,17 +196,21 @@ export const projects: Project[] = [
       zh: "一组移动应用与开发实验，涵盖 Android 视频播放器、分类高清壁纸，以及 Flutter 电子木鱼应用。"
     },
     overview: {
-      en: "This collection brings together small, focused mobile products with different use cases. iMovie is an Android movie player built around LibVLC. Halo Wallpaper explores a categorized wallpaper library with high-definition still and dynamic wallpapers. Woodenfish is a lightweight Flutter app built around tap-triggered wooden-fish sounds and a counter. Together they reflect practical work across native Android development, media playback, visual content, and cross-platform Flutter.",
-      zh: "这里汇集了几款定位明确的移动应用。iMovie 是基于 LibVLC 的 Android 影视播放器；Halo Wallpaper 围绕分类壁纸库展开，提供高清静态与动态壁纸内容；Woodenfish 则是一款轻量 Flutter 电子木鱼应用，通过点击播放木鱼音效并记录次数。它们体现了原生 Android、媒体播放、视觉内容和 Flutter 跨平台开发等不同方向的实践。"
+      en: "This collection brings together small, focused mobile products with different use cases. LitePix focuses on offline image compression and privacy, while Vistara combines static and live video wallpapers in Jetpack Compose. iMovie is an Android movie player built around LibVLC. Halo Wallpaper explores a categorized wallpaper library with high-definition still and dynamic wallpapers. Woodenfish is a lightweight Flutter app built around tap-triggered wooden-fish sounds and a counter. Together they reflect practical work across native Android development, media playback, visual content, and cross-platform Flutter.",
+      zh: "这里汇集了几款定位明确的移动应用。LitePix 专注离线图片压缩与隐私保护，Vistara 使用 Jetpack Compose 提供静态与动态视频壁纸；iMovie 是基于 LibVLC 的 Android 影视播放器；Halo Wallpaper 围绕分类壁纸库展开，提供高清静态与动态壁纸内容；Woodenfish 则是一款轻量 Flutter 电子木鱼应用，通过点击播放木鱼音效并记录次数。它们体现了原生 Android、媒体播放、视觉内容和 Flutter 跨平台开发等不同方向的实践。"
     },
     highlights: {
       en: [
+        "LitePix — offline image compression and EXIF privacy",
+        "Vistara — native Compose photo and live video wallpapers",
         "iMovie — an Android movie player using LibVLC for media playback",
         "Halo Wallpaper — categorized high-definition still and live wallpaper collections",
         "Woodenfish — a Flutter digital wooden fish with tap sounds and a counter",
         "Separate, focused repositories that can be explored and built independently"
       ],
       zh: [
+        "LitePix —— 离线图片压缩与 EXIF 隐私保护",
+        "Vistara —— 原生 Compose 图片与动态视频壁纸",
         "iMovie —— 使用 LibVLC 实现媒体播放的 Android 影视播放器",
         "Halo Wallpaper —— 提供分类高清静态壁纸与动态壁纸",
         "Woodenfish —— 点击播放音效并计数的 Flutter 电子木鱼",
@@ -214,11 +218,142 @@ export const projects: Project[] = [
       ]
     },
     links: [
+      { label: { en: "LitePix", zh: "LitePix" }, href: "https://github.com/Pixmori/LitePix" },
+      { label: { en: "Vistara", zh: "Vistara" }, href: "https://github.com/Pixmori/Vistara" },
       { label: { en: "iMovie", zh: "iMovie" }, href: "https://github.com/Pixmori/iMovie" },
       { label: { en: "Halo Wallpaper", zh: "Halo Wallpaper" }, href: "https://github.com/Pixmori/Halo-Wallpaper" },
       { label: { en: "Woodenfish", zh: "Woodenfish" }, href: "https://github.com/Pixmori/Woodenfish" }
     ]
-  }
+  },
+{
+  "slug": "litepix",
+  "title": "LitePix",
+  "category": {
+    "en": "ANDROID · IMAGE UTILITIES",
+    "zh": "ANDROID · 图片工具"
+  },
+  "status": {
+    "en": "OPEN SOURCE · MIT",
+    "zh": "开源 · MIT"
+  },
+  "stack": {
+    "en": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "ExifInterface"
+    ],
+    "zh": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "ExifInterface"
+    ]
+  },
+  "summary": {
+    "en": "An offline-first Android image compressor and EXIF privacy tool with a refined darkroom-inspired interface.",
+    "zh": "一款采用暗房视觉风格的 Android 离线图片压缩与 EXIF 隐私保护工具。"
+  },
+  "overview": {
+    "en": "LitePix combines batch image compression, before-and-after inspection and metadata privacy in one native Android app. All image processing runs locally using Android platform APIs, without network permissions, ads or analytics. Users can select up to 20 photos, adjust quality and resolution, set target file sizes and export JPEG, PNG or WebP. The Privacy Vault supports selective EXIF removal and visual redaction, while Darkroom Lab provides local export statistics and reusable compression recipes.",
+    "zh": "LitePix 将批量图片压缩、前后效果对比和元数据隐私保护整合到原生 Android 应用中。图片处理全部通过 Android 平台 API 在设备本地完成，无网络权限、广告或分析 SDK。用户可选择最多 20 张照片，调整质量、分辨率和目标文件大小，并导出 JPEG、PNG 或 WebP。Privacy Vault 支持选择性清除 EXIF 和视觉遮挡，Darkroom Lab 提供本地导出统计及可复用压缩方案。"
+  },
+  "highlights": {
+    "en": [
+      "Batch compression with draggable comparison and 1:1 loupe",
+      "Quality, resolution and per-photo size targets",
+      "Selective EXIF scrubbing and on-device visual redaction",
+      "Local export statistics, compression recipes and three themes",
+      "MIT-licensed Kotlin and Compose project"
+    ],
+    "zh": [
+      "批量压缩、可拖动前后对比及 1:1 放大镜",
+      "质量、分辨率及单张图片目标大小控制",
+      "选择性清除 EXIF 与本地视觉遮挡",
+      "本地导出统计、压缩方案及三种主题",
+      "采用 MIT 许可证的 Kotlin 与 Compose 项目"
+    ]
+  },
+  "links": [
+    {
+      "label": {
+        "en": "GitHub repository",
+        "zh": "GitHub 仓库"
+      },
+      "href": "https://github.com/Pixmori/LitePix"
+    }
+  ]
+},
+{
+  "slug": "vistara",
+  "title": "Vistara",
+  "category": {
+    "en": "ANDROID · WALLPAPERS",
+    "zh": "ANDROID · 壁纸应用"
+  },
+  "status": {
+    "en": "OPEN SOURCE · APACHE 2.0",
+    "zh": "开源 · Apache 2.0"
+  },
+  "stack": {
+    "en": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Hilt",
+      "Room",
+      "Media3",
+      "Retrofit"
+    ],
+    "zh": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Hilt",
+      "Room",
+      "Media3",
+      "Retrofit"
+    ]
+  },
+  "summary": {
+    "en": "A native Android photo and live-video wallpaper app with discovery, search, favorites, downloads and editing.",
+    "zh": "原生 Android 图片与动态视频壁纸应用，支持内容发现、搜索、收藏、下载和编辑。"
+  },
+  "overview": {
+    "en": "Vistara is a Jetpack Compose wallpaper application combining static and live video wallpaper experiences. Its public codebase demonstrates modern Android engineering across Hilt dependency injection, Room persistence, Retrofit networking, Media3 playback and a dedicated live wallpaper service. The app also includes Google Sign-In and Google Play Billing integration for subscriptions and diamond purchases. External content providers and optional services require their own configuration.",
+    "zh": "Vistara 是基于 Jetpack Compose 构建的静态图片与动态视频壁纸应用。公开源码涵盖 Hilt 依赖注入、Room 数据持久化、Retrofit 网络访问、Media3 播放及独立动态壁纸服务等现代 Android 工程实践。应用还集成 Google 登录与 Google Play Billing 订阅及钻石购买功能，外部内容源及可选服务需自行配置。"
+  },
+  "highlights": {
+    "en": [
+      "Static and live video wallpaper browsing",
+      "Search, favorites, local downloads and image editing",
+      "Media3 playback and live wallpaper service",
+      "Compose, Hilt, Room and Retrofit architecture",
+      "Google Sign-In and Play Billing integration"
+    ],
+    "zh": [
+      "静态图片与动态视频壁纸浏览",
+      "搜索、收藏、本地下载与图片编辑",
+      "Media3 播放及动态壁纸服务",
+      "Compose、Hilt、Room 和 Retrofit 架构",
+      "Google 登录与 Play Billing 集成"
+    ]
+  },
+  "links": [
+    {
+      "label": {
+        "en": "GitHub repository",
+        "zh": "GitHub 仓库"
+      },
+      "href": "https://github.com/Pixmori/Vistara"
+    },
+    {
+      "label": {
+        "en": "Google Play",
+        "zh": "Google Play 下载"
+      },
+      "href": "https://play.google.com/store/apps/details?id=com.vistara.aestheticwalls"
+    }
+  ]
+}
 ];
 
 export function getProject(slug: string): Project | undefined {
