@@ -155,14 +155,14 @@ export const projects: Project[] = [
     title: "TubeSavely-Backend",
     category: { en: "BACKEND · API", zh: "后端 · API" },
     status: { en: "PUBLIC REPOSITORY", zh: "公开仓库" },
-    stack: { en: ["Python 3.13", "FastAPI", "yt-dlp", "MySQL", "Redis", "Docker"], zh: ["Python 3.13", "FastAPI", "yt-dlp", "MySQL", "Redis", "Docker"] },
+    stack: { en: ["Python 3.13", "FastAPI", "yt-dlp", "PostgreSQL", "MySQL", "Redis", "Docker"], zh: ["Python 3.13", "FastAPI", "yt-dlp", "PostgreSQL", "MySQL", "Redis", "Docker"] },
     summary: {
       en: "The API and processing layer behind TubeSavely, responsible for multi-platform media extraction, download tasks, authenticated delivery, and FFmpeg processing.",
       zh: "TubeSavely 的 API 与任务处理层，负责多平台媒体提取、下载任务、鉴权交付以及 FFmpeg 媒体处理。"
     },
     overview: {
-      en: "TubeSavely-Backend is the service layer shared by the web and native clients. Built with Python and FastAPI, it uses yt-dlp and platform-specific extraction logic to parse supported media, expose available formats, and coordinate download requests. Background workflows handle media delivery and FFmpeg-based conversion or compression. The service also provides OAuth2/JWT authentication, account-linked history, and Redis-backed rate limiting, with MySQL for persistent application data. Docker and Docker Compose support repeatable deployment. Parsing and downloads are designed to be free to use without credit deductions or paid subscriptions.",
-      zh: "TubeSavely-Backend 是 Web 与原生客户端共用的服务端。它基于 Python 和 FastAPI，结合 yt-dlp 及平台专用提取逻辑解析受支持的媒体、返回可用格式，并协调下载请求。后台任务负责媒体交付，以及基于 FFmpeg 的转换和压缩处理。服务还提供 OAuth2/JWT 身份认证、账户关联的历史记录和基于 Redis 的请求限流，使用 MySQL 保存应用数据，并通过 Docker 与 Docker Compose 支持可重复部署。媒体解析与下载按免费使用模式设计，不扣除积分，也不要求付费订阅。"
+      en: "TubeSavely-Backend is the service layer shared by the web and native clients. Built with Python and FastAPI, it uses yt-dlp and platform-specific extraction logic to parse supported media, expose available formats, and coordinate download requests. Background workflows handle media delivery and FFmpeg-based conversion or compression. The service also provides OAuth2/JWT authentication, account-linked history, and Redis-backed rate limiting, with PostgreSQL or MySQL for persistent application data. Docker and Docker Compose support repeatable deployment. Parsing and downloads are designed to be free to use without credit deductions or paid subscriptions.",
+      zh: "TubeSavely-Backend 是 Web 与原生客户端共用的服务端。它基于 Python 和 FastAPI，结合 yt-dlp 及平台专用提取逻辑解析受支持的媒体、返回可用格式，并协调下载请求。后台任务负责媒体交付，以及基于 FFmpeg 的转换和压缩处理。服务还提供 OAuth2/JWT 身份认证、账户关联的历史记录和基于 Redis 的请求限流，使用 PostgreSQL 或 MySQL 保存应用数据，并通过 Docker 与 Docker Compose 支持可重复部署。媒体解析与下载按免费使用模式设计，不扣除积分，也不要求付费订阅。"
     },
     highlights: {
       en: [
@@ -170,14 +170,14 @@ export const projects: Project[] = [
         "FastAPI endpoints for parsing, format selection, and authenticated downloads",
         "Background task orchestration and FFmpeg media processing",
         "OAuth2/JWT authentication and account-linked activity history",
-        "MySQL persistence, Redis rate limiting, and Docker Compose deployment"
+        "PostgreSQL/MySQL persistence, Redis rate limiting, and Docker Compose deployment"
       ],
       zh: [
         "基于 yt-dlp 的多平台媒体提取，支持 1,800 多个网站",
         "通过 FastAPI 提供解析、格式选择与鉴权下载接口",
         "后台任务编排及 FFmpeg 媒体处理",
         "OAuth2/JWT 身份认证与账户关联的活动历史",
-        "MySQL 数据持久化、Redis 请求限流及 Docker Compose 部署"
+        "PostgreSQL/MySQL 数据持久化、Redis 请求限流及 Docker Compose 部署"
       ]
     },
     links: [
@@ -192,8 +192,8 @@ export const projects: Project[] = [
     status: { en: "PUBLIC PROJECTS", zh: "公开项目" },
     stack: { en: ["Android", "Flutter", "Kotlin", "LibVLC"], zh: ["Android", "Flutter", "Kotlin", "LibVLC"] },
     summary: {
-      en: "A selection of mobile apps and experiments, from an Android video player and categorized HD wallpapers to a small Flutter digital wooden-fish app.",
-      zh: "一组移动应用与开发实验，涵盖 Android 视频播放器、分类高清壁纸，以及 Flutter 电子木鱼应用。"
+      en: "A collection of native Android and Flutter products spanning private image processing, live wallpapers, media playback and focused everyday utilities.",
+      zh: "原生 Android 与 Flutter 产品集合，涵盖离线图片隐私处理、动态壁纸、媒体播放和日常轻量工具。"
     },
     overview: {
       en: "This collection brings together small, focused mobile products with different use cases. LitePix focuses on offline image compression and privacy, while Vistara combines static and live video wallpapers in Jetpack Compose. iMovie is an Android movie player built around LibVLC. Halo Wallpaper explores a categorized wallpaper library with high-definition still and dynamic wallpapers. Woodenfish is a lightweight Flutter app built around tap-triggered wooden-fish sounds and a counter. Together they reflect practical work across native Android development, media playback, visual content, and cross-platform Flutter.",
@@ -359,3 +359,302 @@ export const projects: Project[] = [
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
+
+type Localized = [string, string];
+type PortfolioStory = { audience: Localized; workflow: [string[], string[]]; engineering: Localized; related: string[]; gallery?: { src: string; caption: string }[] };
+export const portfolioStories: Record<string, PortfolioStory> = {
+  "modelify": {
+    "audience": [
+      "Apparel brands, independent online stores and catalog teams that need repeatable product imagery without arranging a new shoot for every SKU.",
+      "服装品牌、独立站卖家和商品运营团队，需要持续制作商品图片，而不是每个 SKU 都重新安排拍摄。"
+    ],
+    "workflow": [
+      [
+        "Upload a garment reference",
+        "Choose model and generation settings",
+        "Review and organize results",
+        "Download or sync to eligible Shopify stores"
+      ],
+      [
+        "上传服装参考图",
+        "选择模特与生成设置",
+        "审核并整理结果",
+        "下载或同步至符合条件的 Shopify 店铺"
+      ]
+    ],
+    "engineering": [
+      "The product combines a web workspace, asynchronous image generation and asset management. Generation is handled as tasks rather than blocking the browser; storefront integration is separated from the image creation workflow.",
+      "产品将 Web 工作台、异步图片生成和素材管理结合起来。生成过程以任务形式处理，避免阻塞浏览器；店铺集成与图片创建流程相互分离。"
+    ],
+    "related": [
+      "modelify-studio"
+    ]
+  },
+  "modelify-studio": {
+    "audience": [
+      "Developers, designers and merchants evaluating AI garment imagery, especially those who need to inspect product fidelity before publishing.",
+      "面向评估 AI 服装图片的开发者、设计师及商家，尤其是发布前需要检查商品还原度的团队。"
+    ],
+    "workflow": [
+      [
+        "Choose a garment case or prompt recipe",
+        "Compare reference and generated image",
+        "Check silhouette, texture, seams and details",
+        "Document issues before publishing"
+      ],
+      [
+        "选择服装案例或提示词模板",
+        "对比参考图与生成图",
+        "检查轮廓、纹理、缝线及细节",
+        "发布前记录质量问题"
+      ]
+    ],
+    "engineering": [
+      "The repository organizes guides, prompt recipes, example assets and lightweight inspection tools separately from Modelify's hosted generation service. Case studies distinguish actual Modelify outputs from synthetic teaching examples.",
+      "仓库将指南、提示词模板、案例素材及轻量检查工具独立于 Modelify 托管生成服务组织。案例明确区分真实 Modelify 输出与合成教学示例。"
+    ],
+    "related": [
+      "modelify"
+    ],
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/examples/camel-wool-coat/garment-hanger.jpg",
+        "caption": "Coat reference / 大衣参考图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/examples/camel-wool-coat/on-model-output.jpg",
+        "caption": "Modelify output / 模特生成效果"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/examples/burgundy-satin-dress/garment-hanger.jpg",
+        "caption": "Dress reference / 连衣裙参考图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Modelify-Studio/main/examples/burgundy-satin-dress/on-model-output.jpg",
+        "caption": "Modelify output / 模特生成效果"
+      }
+    ]
+  },
+  "litepix": {
+    "audience": [
+      "Android users preparing images for email, uploads or sharing who want predictable file sizes and control over private photo metadata.",
+      "需要发送邮件、上传或分享图片，同时希望控制文件大小和照片隐私信息的 Android 用户。"
+    ],
+    "workflow": [
+      [
+        "Select up to 20 photos",
+        "Compare original and compressed previews",
+        "Adjust size, quality and privacy options",
+        "Export locally or share"
+      ],
+      [
+        "选择最多 20 张照片",
+        "对比原图与压缩效果",
+        "调整大小、质量及隐私选项",
+        "本地导出或分享"
+      ]
+    ],
+    "engineering": [
+      "Kotlin and Compose provide the interface; Android BitmapFactory, Bitmap and Matrix handle image processing, ExifInterface handles metadata, and MediaStore / FileProvider handle export and sharing. No native binary libraries or network permissions are required.",
+      "Kotlin 与 Compose 构建界面，Android BitmapFactory、Bitmap、Matrix 处理图片，ExifInterface 管理元数据，MediaStore 与 FileProvider 负责导出及分享。无需原生二进制库或网络权限。"
+    ],
+    "related": [
+      "vistara",
+      "mobile-products"
+    ],
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/LitePix/main/store-listing/google-play/en-US/screenshots/01-Studio-Comparison.png",
+        "caption": "Studio comparison / 压缩对比"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/LitePix/main/store-listing/google-play/en-US/screenshots/02-Compression-Controls.png",
+        "caption": "Compression controls / 压缩控制"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/LitePix/main/store-listing/google-play/en-US/screenshots/03-Privacy-Vault.png",
+        "caption": "Privacy Vault / 隐私保护"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/LitePix/main/store-listing/google-play/en-US/screenshots/04-Darkroom-Lab.png",
+        "caption": "Darkroom Lab / 暗房实验室"
+      }
+    ]
+  },
+  "vistara": {
+    "audience": [
+      "Android users personalizing their devices with static photos or live video wallpapers, and developers studying a feature-rich Compose application.",
+      "面向使用静态图片或动态视频壁纸个性化设备的 Android 用户，以及研究完整 Compose 应用的开发者。"
+    ],
+    "workflow": [
+      [
+        "Browse or search wallpapers",
+        "Preview and favorite a selection",
+        "Download or edit the image",
+        "Apply a static or live wallpaper"
+      ],
+      [
+        "浏览或搜索壁纸",
+        "预览并收藏内容",
+        "下载或编辑图片",
+        "设置静态或动态壁纸"
+      ]
+    ],
+    "engineering": [
+      "Compose screens work with Hilt-injected services, Room repositories, Retrofit and image-loading libraries. Media3 and a dedicated wallpaper service support live video playback; DataStore manages preferences and Play Billing handles configured purchases.",
+      "Compose 界面结合 Hilt 注入、Room 仓库、Retrofit 与图片加载库。Media3 和独立壁纸服务支持动态视频播放，DataStore 管理偏好，Play Billing 处理已配置的购买流程。"
+    ],
+    "related": [
+      "litepix",
+      "mobile-products"
+    ],
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Vistara/dev/app/screenshots/Screenshot_20250418_185500.png",
+        "caption": "App screenshot 1 / 应用截图 1"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Vistara/dev/app/screenshots/Screenshot_20250418_185512.png",
+        "caption": "App screenshot 2 / 应用截图 2"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Vistara/dev/app/screenshots/Screenshot_20250418_185531.png",
+        "caption": "App screenshot 3 / 应用截图 3"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/Vistara/dev/app/screenshots/Screenshot_20250418_185546.png",
+        "caption": "App screenshot 4 / 应用截图 4"
+      }
+    ]
+  },
+  "tubesavely": {
+    "audience": [
+      "People managing media they own or have permission to download, across mobile and desktop devices.",
+      "需要在手机和桌面设备上管理自己拥有或获授权下载的媒体文件的用户。"
+    ],
+    "workflow": [
+      [
+        "Submit an authorized media URL",
+        "Inspect available formats",
+        "Select quality and download",
+        "Convert or compress locally on desktop"
+      ],
+      [
+        "提交获授权的媒体链接",
+        "查看可用格式",
+        "选择清晰度并下载",
+        "在桌面端转换或压缩"
+      ]
+    ],
+    "engineering": [
+      "Flutter shares the application UI across platforms, the backend exposes parsing and authenticated delivery, and desktop FFmpeg handles local conversion and compression. Source availability and supported formats vary by platform.",
+      "Flutter 跨平台共享应用界面，后端提供解析与鉴权交付，桌面 FFmpeg 负责本地转换和压缩。源站可用性及格式随平台而异。"
+    ],
+    "related": [
+      "tubesavely-web",
+      "tubesavely-backend"
+    ],
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/TubeSavely/dev/screenshots/mobile/home.png",
+        "caption": "Home / 首页"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/TubeSavely/dev/screenshots/mobile/transfers.png",
+        "caption": "Transfers / 下载任务"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/TubeSavely/dev/screenshots/mobile/convert.png",
+        "caption": "Format conversion / 格式转换"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Pixmori/TubeSavely/dev/screenshots/mobile/settings.png",
+        "caption": "Settings / 设置"
+      }
+    ]
+  },
+  "tubesavely-web": {
+    "audience": [
+      "Users who prefer a browser-based media workflow without installing a native client.",
+      "希望无需安装原生客户端即可在浏览器中管理获授权媒体的用户。"
+    ],
+    "workflow": [
+      [
+        "Paste a supported authorized URL",
+        "Review returned audio and video formats",
+        "Select an available quality",
+        "Sign in and download"
+      ],
+      [
+        "粘贴受支持且获授权的链接",
+        "查看返回的音视频格式",
+        "选择可用清晰度",
+        "登录并下载"
+      ]
+    ],
+    "engineering": [
+      "Vue Composition API and TypeScript drive the UI, Pinia manages application state, Vue Router handles navigation, and Axios communicates with the shared backend. The web client separates API errors from media responses.",
+      "Vue Composition API 与 TypeScript 构建界面，Pinia 管理状态，Vue Router 负责路由，Axios 连接共享后端。客户端区分 API 错误与媒体响应。"
+    ],
+    "related": [
+      "tubesavely",
+      "tubesavely-backend"
+    ]
+  },
+  "tubesavely-backend": {
+    "audience": [
+      "Developers maintaining the shared API for TubeSavely clients or exploring modular media-service architecture.",
+      "维护 TubeSavely 客户端共享 API 或研究模块化媒体服务架构的开发者。"
+    ],
+    "workflow": [
+      [
+        "Validate incoming requests",
+        "Resolve supported media and formats",
+        "Authorize delivery and apply rate limits",
+        "Stream media and maintain account history"
+      ],
+      [
+        "验证传入请求",
+        "解析受支持的媒体与格式",
+        "鉴权交付并执行限流",
+        "流式返回媒体并维护账户历史"
+      ]
+    ],
+    "engineering": [
+      "FastAPI provides the HTTP layer, modular parsers support different sources, and FFmpeg handles remuxing and media processing. The current repository documents PostgreSQL and MySQL support, Redis rate limiting and JWT/OAuth2 authentication. Docker Compose supports repeatable deployment.",
+      "FastAPI 提供 HTTP 接口，模块化解析器适配不同来源，FFmpeg 负责封装转换及媒体处理。当前仓库文档包含 PostgreSQL、MySQL 支持、Redis 限流及 JWT/OAuth2 认证，并通过 Docker Compose 支持可重复部署。"
+    ],
+    "related": [
+      "tubesavely",
+      "tubesavely-web"
+    ]
+  },
+  "mobile-products": {
+    "audience": [
+      "Developers and visitors exploring the range of native Android and Flutter work, from everyday utilities to visual experiences.",
+      "希望了解原生 Android 与 Flutter 开发实践的开发者和访客，覆盖日常工具与视觉体验。"
+    ],
+    "workflow": [
+      [
+        "Explore individual applications",
+        "Review their source and feature scope",
+        "Follow repository setup instructions",
+        "Build or try the relevant app"
+      ],
+      [
+        "探索独立应用",
+        "查看源码与功能范围",
+        "遵循仓库配置说明",
+        "构建或体验对应应用"
+      ]
+    ],
+    "engineering": [
+      "The collection covers different implementation approaches: native Android media playback, Compose image and wallpaper applications, and lightweight Flutter experiences. Each repository has independent build instructions and dependencies.",
+      "项目集合覆盖原生 Android 媒体播放、Compose 图片与壁纸应用以及轻量 Flutter 体验等不同实现方式。每个仓库有独立构建说明和依赖。"
+    ],
+    "related": [
+      "litepix",
+      "vistara"
+    ]
+  }
+};
