@@ -820,8 +820,10 @@ export const portfolioStories: Record<string, PortfolioStory> = {
     "engineering": ["Native Kotlin Android app built around bundled LibVLC sources, with its own Gradle build and release signing.", "基于 Kotlin 的原生 Android 应用，集成 LibVLC 源码，独立 Gradle 构建与发布签名。"],
     "related": ["vistara","halo-wallpaper","tubesavely"],
     "gallery": [
-      { "src": "/projects/imovie-icon.png", "caption": "iMovie app icon / iMovie 应用图标" },
-      { "src": "/projects/imovie-splash.jpg", "caption": "Launch artwork / 启动页视觉" }
+      { "src": "/projects/imovie-home.jpg", "caption": "Home recommendations / 首页推荐" },
+      { "src": "/projects/imovie-categories.jpg", "caption": "Browse by category / 分类浏览" },
+      { "src": "/projects/imovie-detail.jpg", "caption": "Title details and playback / 影片详情与播放" },
+      { "src": "/projects/imovie-profile.jpg", "caption": "Library, history and favorites / 缓存、历史与收藏" }
     ]
   },
   "halo-wallpaper": {
