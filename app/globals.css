@@ -230,3 +230,5 @@
   .desktop-nav{gap:12px;margin-left:12px}
   .desktop-nav a,.nav-contact,.lang-switch{font-size:10px}
 }
+.lang-switch{display:inline-flex;align-items:center;gap:5px}
+.lang-swap{display:inline-flex;color:var(--muted)}
