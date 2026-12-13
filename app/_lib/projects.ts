@@ -353,6 +353,161 @@ export const projects: Project[] = [
       "href": "https://play.google.com/store/apps/details?id=com.vistara.aestheticwalls"
     }
   ]
+},
+{
+  "slug": "imovie",
+  "title": "iMovie",
+  "category": {
+    "en": "ANDROID · MEDIA",
+    "zh": "ANDROID · 媒体"
+  },
+  "status": {
+    "en": "PUBLIC REPOSITORY",
+    "zh": "公开仓库"
+  },
+  "stack": {
+    "en": [
+      "Kotlin",
+      "Android",
+      "LibVLC"
+    ],
+    "zh": [
+      "Kotlin",
+      "Android",
+      "LibVLC"
+    ]
+  },
+  "summary": {
+    "en": "A native Android movie player built around LibVLC.",
+    "zh": "基于 LibVLC 的原生 Android 影视播放器。"
+  },
+  "overview": {
+    "en": "iMovie explores native Android media playback using bundled LibVLC sources. The public repository provides the application code and build configuration, with third-party SDK setup required for a complete local build.",
+    "zh": "iMovie 围绕原生 Android 媒体播放展开，集成 LibVLC 源码，公开应用代码与构建配置。完整本地构建需要按仓库说明配置第三方 SDK。"
+  },
+  "highlights": {
+    "en": [
+      "Native Android playback",
+      "LibVLC integration",
+      "Independent Gradle build and release signing"
+    ],
+    "zh": [
+      "原生 Android 播放",
+      "LibVLC 集成",
+      "独立 Gradle 构建与发布签名"
+    ]
+  },
+  "links": [
+    {
+      "label": {
+        "en": "GitHub repository",
+        "zh": "GitHub 仓库"
+      },
+      "href": "https://github.com/Pixmori/iMovie"
+    }
+  ]
+},
+{
+  "slug": "halo-wallpaper",
+  "title": "Halo Wallpaper",
+  "category": {
+    "en": "FLUTTER · WALLPAPERS",
+    "zh": "FLUTTER · 壁纸"
+  },
+  "status": {
+    "en": "PUBLIC REPOSITORY",
+    "zh": "公开仓库"
+  },
+  "stack": {
+    "en": [
+      "Flutter",
+      "Dart"
+    ],
+    "zh": [
+      "Flutter",
+      "Dart"
+    ]
+  },
+  "summary": {
+    "en": "A Flutter wallpaper collection focused on high-definition imagery and themed categories.",
+    "zh": "面向高清图片与主题分类的 Flutter 壁纸应用。"
+  },
+  "overview": {
+    "en": "Halo Wallpaper brings together themed wallpaper collections, including landscapes, animals, city imagery and entertainment-inspired visuals. Its documented scope includes still and dynamic wallpaper content, with a Flutter codebase for exploring a visual browsing experience.",
+    "zh": "Halo Wallpaper 汇集风景、动物、城市及影视娱乐等主题壁纸，仓库介绍涵盖静态与动态壁纸内容，以 Flutter 实现视觉内容浏览体验。"
+  },
+  "highlights": {
+    "en": [
+      "High-definition wallpaper collections",
+      "Themed categories and subcategories",
+      "Still and dynamic wallpaper content"
+    ],
+    "zh": [
+      "高清壁纸集合",
+      "主题分类与子分类",
+      "静态及动态壁纸内容"
+    ]
+  },
+  "links": [
+    {
+      "label": {
+        "en": "GitHub repository",
+        "zh": "GitHub 仓库"
+      },
+      "href": "https://github.com/Pixmori/Halo-Wallpaper"
+    }
+  ]
+},
+{
+  "slug": "woodenfish",
+  "title": "Woodenfish",
+  "category": {
+    "en": "FLUTTER · INTERACTION",
+    "zh": "FLUTTER · 交互工具"
+  },
+  "status": {
+    "en": "PUBLIC REPOSITORY",
+    "zh": "公开仓库"
+  },
+  "stack": {
+    "en": [
+      "Flutter",
+      "Dart"
+    ],
+    "zh": [
+      "Flutter",
+      "Dart"
+    ]
+  },
+  "summary": {
+    "en": "A focused digital wooden fish with tap-triggered sound and a counter.",
+    "zh": "支持点击音效和计数的轻量 Flutter 电子木鱼。"
+  },
+  "overview": {
+    "en": "Woodenfish is a small Flutter application that translates the wooden-fish interaction into a digital experience. Each tap triggers a sound and updates a counter. The repository includes Android build instructions and demonstrates a focused single-purpose app.",
+    "zh": "Woodenfish 将木鱼敲击交互转化为数字体验，每次点击触发音效并更新计数。仓库提供 Android 构建说明，体现专注单一用途的轻量应用设计。"
+  },
+  "highlights": {
+    "en": [
+      "Tap-triggered sound",
+      "Interaction counter",
+      "Flutter application with documented Android builds"
+    ],
+    "zh": [
+      "点击触发音效",
+      "交互计数",
+      "提供 Android 构建说明的 Flutter 应用"
+    ]
+  },
+  "links": [
+    {
+      "label": {
+        "en": "GitHub repository",
+        "zh": "GitHub 仓库"
+      },
+      "href": "https://github.com/Pixmori/Woodenfish"
+    }
+  ]
 }
 ];
 
@@ -652,9 +807,6 @@ export const portfolioStories: Record<string, PortfolioStory> = {
       "The collection covers different implementation approaches: native Android media playback, Compose image and wallpaper applications, and lightweight Flutter experiences. Each repository has independent build instructions and dependencies.",
       "项目集合覆盖原生 Android 媒体播放、Compose 图片与壁纸应用以及轻量 Flutter 体验等不同实现方式。每个仓库有独立构建说明和依赖。"
     ],
-    "related": [
-      "litepix",
-      "vistara"
-    ]
+    "related": ["litepix","vistara","imovie","halo-wallpaper","woodenfish","tubesavely"]
   }
 };
