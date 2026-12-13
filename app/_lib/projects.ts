@@ -754,6 +754,10 @@ export const portfolioStories: Record<string, PortfolioStory> = {
     "related": [
       "tubesavely",
       "tubesavely-backend"
+    ],
+    "gallery": [
+      { "src": "/projects/tubesavely-web-home.png", "caption": "Paste a link and download in the browser / 在浏览器粘贴链接即可下载" },
+      { "src": "/projects/tubesavely-web-platforms.png", "caption": "Supported platforms at a glance / 支持平台一览" }
     ]
   },
   "tubesavely-backend": {
@@ -808,5 +812,25 @@ export const portfolioStories: Record<string, PortfolioStory> = {
       "项目集合覆盖原生 Android 媒体播放、Compose 图片与壁纸应用以及轻量 Flutter 体验等不同实现方式。每个仓库有独立构建说明和依赖。"
     ],
     "related": ["litepix","vistara","imovie","halo-wallpaper","woodenfish","tubesavely"]
+  }
+,
+  "imovie": {
+    "audience": ["Android users who want a native player for local and streamed video.", "希望在 Android 上原生播放本地与流媒体视频的用户。"],
+    "workflow": [["Open the app","Pick a video","Play with LibVLC","Control playback"],["打开应用","选择视频","通过 LibVLC 播放","控制播放进度"]],
+    "engineering": ["Native Kotlin Android app built around bundled LibVLC sources, with its own Gradle build and release signing.", "基于 Kotlin 的原生 Android 应用，集成 LibVLC 源码，独立 Gradle 构建与发布签名。"],
+    "related": ["vistara","halo-wallpaper","tubesavely"],
+    "gallery": [
+      { "src": "/projects/imovie-icon.png", "caption": "iMovie app icon / iMovie 应用图标" },
+      { "src": "/projects/imovie-splash.jpg", "caption": "Launch artwork / 启动页视觉" }
+    ]
+  },
+  "halo-wallpaper": {
+    "audience": ["Users browsing high-definition themed wallpapers for their phones.", "喜欢浏览高清主题壁纸、为手机换新装的用户。"],
+    "workflow": [["Browse categories","Preview in high definition","Save or set as wallpaper"],["浏览主题分类","高清预览","保存或设为壁纸"]],
+    "engineering": ["Flutter and Dart codebase covering still and dynamic wallpaper content with themed categories.", "基于 Flutter 与 Dart，涵盖静态及动态壁纸与主题分类。"],
+    "related": ["vistara","imovie","woodenfish"],
+    "gallery": [
+      { "src": "/projects/halo-wallpaper-icon.png", "caption": "Halo Wallpaper app icon / Halo Wallpaper 应用图标" }
+    ]
   }
 };
