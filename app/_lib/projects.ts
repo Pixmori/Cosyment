@@ -153,31 +153,29 @@ export const projects: Project[] = [
   {
     slug: "tubesavely-backend",
     title: "TubeSavely-Backend",
-    category: { en: "BACKEND · API", zh: "后端 · API" },
-    status: { en: "PRIVATE REPOSITORY", zh: "私有仓库" },
-    stack: { en: ["Python 3.13", "FastAPI", "yt-dlp", "PostgreSQL", "MySQL", "Redis", "Docker"], zh: ["Python 3.13", "FastAPI", "yt-dlp", "PostgreSQL", "MySQL", "Redis", "Docker"] },
+    category: { en: "PRIVATE SERVICE · BACKEND", zh: "私有服务 · 后端" },
+    status: { en: "PROPRIETARY · CLOSED SOURCE", zh: "商业闭源 · 不开放源码" },
+    stack: { en: ["Private backend service", "Media processing", "API infrastructure"], zh: ["私有后端服务", "媒体处理", "API 基础设施"] },
     summary: {
-      en: "The shared service behind both TubeSavely clients (private source code), responsible for multi-platform media extraction, download tasks, authenticated delivery, and FFmpeg processing.",
-      zh: "TubeSavely 两端共用的服务（源码未公开），负责多平台媒体提取、下载任务、鉴权交付以及 FFmpeg 媒体处理。"
+      en: "The private service powering TubeSavely's web and mobile clients, coordinating media analysis, download delivery, and account-related workflows. Source code is not publicly available.",
+      zh: "为 TubeSavely Web 与移动客户端提供支持的私有服务，负责媒体分析、下载交付及账户相关工作流。服务端源码不对外公开。"
     },
     overview: {
-      en: "TubeSavely-Backend is the service layer shared by the web and native clients. Built with Python and FastAPI, it uses yt-dlp and platform-specific extraction logic to parse supported media, expose available formats, and coordinate download requests. Background workflows handle media delivery and FFmpeg-based conversion or compression. The service also provides OAuth2/JWT authentication, account-linked history, and Redis-backed rate limiting, with PostgreSQL or MySQL for persistent application data. Docker and Docker Compose support repeatable deployment. Parsing and downloads are designed to be free to use without credit deductions or paid subscriptions.",
-      zh: "TubeSavely-Backend 是 Web 与原生客户端共用的服务端。它基于 Python 和 FastAPI，结合 yt-dlp 及平台专用提取逻辑解析受支持的媒体、返回可用格式，并协调下载请求。后台任务负责媒体交付，以及基于 FFmpeg 的转换和压缩处理。服务还提供 OAuth2/JWT 身份认证、账户关联的历史记录和基于 Redis 的请求限流，使用 PostgreSQL 或 MySQL 保存应用数据，并通过 Docker 与 Docker Compose 支持可重复部署。媒体解析与下载按免费使用模式设计，不扣除积分，也不要求付费订阅。"
+      en: "TubeSavely-Backend is the private service layer behind the TubeSavely product experience. It connects the web and mobile clients to the media workflows they rely on, including link analysis, available-format selection, download delivery, and account-linked activity. The backend is maintained as proprietary infrastructure and is not distributed as an open-source repository. Its implementation details and deployment configuration are intentionally not published. Users can explore the public TubeSavely applications and access the product through the official website.",
+      zh: "TubeSavely-Backend 是 TubeSavely 产品体验背后的私有服务层，为 Web 与移动客户端提供媒体链接分析、可用格式选择、下载交付及账户关联活动等能力。该后端作为专有基础设施维护，不再以开源仓库形式发布，内部实现和部署配置也不对外公开。访客仍可通过公开的 TubeSavely 客户端仓库了解产品，并访问官方网站使用服务。"
     },
     highlights: {
       en: [
-        "Multi-platform extraction powered by yt-dlp, with support for 1,800+ sites",
-        "FastAPI endpoints for parsing, format selection, and authenticated downloads",
-        "Background task orchestration and FFmpeg media processing",
-        "OAuth2/JWT authentication and account-linked activity history",
-        "PostgreSQL/MySQL persistence, Redis rate limiting, and Docker Compose deployment"
+        "Shared service layer for the TubeSavely web and mobile applications",
+        "Coordinates media-link analysis and available-format discovery",
+        "Supports authenticated download delivery and account-related workflows",
+        "Maintained as proprietary infrastructure; source code is not public"
       ],
       zh: [
-        "基于 yt-dlp 的多平台媒体提取，支持 1,800 多个网站",
-        "通过 FastAPI 提供解析、格式选择与鉴权下载接口",
-        "后台任务编排及 FFmpeg 媒体处理",
-        "OAuth2/JWT 身份认证与账户关联的活动历史",
-        "PostgreSQL/MySQL 数据持久化、Redis 请求限流及 Docker Compose 部署"
+        "为 TubeSavely Web 与移动应用提供统一服务支持",
+        "协调媒体链接分析与可用格式识别",
+        "支持鉴权下载交付及账户相关工作流",
+        "作为专有基础设施维护，服务端源码不公开"
       ]
     },
     links: [
@@ -705,8 +703,7 @@ export const portfolioStories: Record<string, PortfolioStory> = {
       "Flutter 跨平台共享应用界面，后端提供解析与鉴权交付，桌面 FFmpeg 负责本地转换和压缩。源站可用性及格式随平台而异。"
     ],
     "related": [
-      "tubesavely-web",
-      "tubesavely-backend"
+      "tubesavely-web"
     ],
     "gallery": [
       {
@@ -751,8 +748,7 @@ export const portfolioStories: Record<string, PortfolioStory> = {
       "Vue Composition API 与 TypeScript 构建界面，Pinia 管理状态，Vue Router 负责路由，Axios 连接共享后端。客户端区分 API 错误与媒体响应。"
     ],
     "related": [
-      "tubesavely",
-      "tubesavely-backend"
+      "tubesavely"
     ],
     "gallery": [
       { "src": "/projects/tubesavely-web-home.png", "caption": "Paste a link and download in the browser / 在浏览器粘贴链接即可下载" },
@@ -761,26 +757,26 @@ export const portfolioStories: Record<string, PortfolioStory> = {
   },
   "tubesavely-backend": {
     "audience": [
-      "Developers maintaining the shared API for TubeSavely clients or exploring modular media-service architecture.",
-      "维护 TubeSavely 客户端共享 API 或研究模块化媒体服务架构的开发者。"
+      "TubeSavely users who want to understand the service role behind the public applications.",
+      "希望了解公开客户端背后服务职责的 TubeSavely 用户。"
     ],
     "workflow": [
       [
-        "Validate incoming requests",
-        "Resolve supported media and formats",
-        "Authorize delivery and apply rate limits",
-        "Stream media and maintain account history"
+        "Open a public TubeSavely client",
+        "Submit a supported media link",
+        "Review available formats",
+        "Receive the requested download"
       ],
       [
-        "验证传入请求",
-        "解析受支持的媒体与格式",
-        "鉴权交付并执行限流",
-        "流式返回媒体并维护账户历史"
+        "打开公开的 TubeSavely 客户端",
+        "提交受支持的媒体链接",
+        "查看可用格式",
+        "获取所需下载内容"
       ]
     ],
     "engineering": [
-      "FastAPI provides the HTTP layer, modular parsers support different sources, and FFmpeg handles remuxing and media processing. The service provides PostgreSQL and MySQL support, Redis rate limiting and JWT/OAuth2 authentication. Docker Compose supports repeatable deployment.",
-      "FastAPI 提供 HTTP 接口，模块化解析器适配不同来源，FFmpeg 负责封装转换及媒体处理。服务支持 PostgreSQL、MySQL 支持、Redis 限流及 JWT/OAuth2 认证，并通过 Docker Compose 支持可重复部署。"
+      "The backend is maintained as proprietary infrastructure. Source code, internal architecture, and deployment configuration are not publicly distributed. This page describes its role in the product at a high level only.",
+      "该后端作为专有基础设施维护，源码、内部架构及部署配置均不对外公开。本页面仅从产品层面介绍其职责，不披露内部实现。"
     ],
     "related": [
       "tubesavely",
