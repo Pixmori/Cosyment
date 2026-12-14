@@ -154,11 +154,11 @@ export const projects: Project[] = [
     slug: "tubesavely-backend",
     title: "TubeSavely-Backend",
     category: { en: "BACKEND · API", zh: "后端 · API" },
-    status: { en: "PUBLIC REPOSITORY", zh: "公开仓库" },
+    status: { en: "PRIVATE REPOSITORY", zh: "私有仓库" },
     stack: { en: ["Python 3.13", "FastAPI", "yt-dlp", "PostgreSQL", "MySQL", "Redis", "Docker"], zh: ["Python 3.13", "FastAPI", "yt-dlp", "PostgreSQL", "MySQL", "Redis", "Docker"] },
     summary: {
-      en: "The API and processing layer behind TubeSavely, responsible for multi-platform media extraction, download tasks, authenticated delivery, and FFmpeg processing.",
-      zh: "TubeSavely 的 API 与任务处理层，负责多平台媒体提取、下载任务、鉴权交付以及 FFmpeg 媒体处理。"
+      en: "The shared service behind both TubeSavely clients (private source code), responsible for multi-platform media extraction, download tasks, authenticated delivery, and FFmpeg processing.",
+      zh: "TubeSavely 两端共用的服务（源码未公开），负责多平台媒体提取、下载任务、鉴权交付以及 FFmpeg 媒体处理。"
     },
     overview: {
       en: "TubeSavely-Backend is the service layer shared by the web and native clients. Built with Python and FastAPI, it uses yt-dlp and platform-specific extraction logic to parse supported media, expose available formats, and coordinate download requests. Background workflows handle media delivery and FFmpeg-based conversion or compression. The service also provides OAuth2/JWT authentication, account-linked history, and Redis-backed rate limiting, with PostgreSQL or MySQL for persistent application data. Docker and Docker Compose support repeatable deployment. Parsing and downloads are designed to be free to use without credit deductions or paid subscriptions.",
@@ -181,8 +181,7 @@ export const projects: Project[] = [
       ]
     },
     links: [
-      { label: { en: "GitHub repository", zh: "GitHub 仓库" }, href: "https://github.com/Pixmori/TubeSavely-Backend" },
-      { label: { en: "API documentation", zh: "API 文档" }, href: "https://tube-savely-server.vercel.app/docs" }
+      { label: { en: "Open TubeSavely", zh: "打开 TubeSavely" }, href: "https://tubesavely.com" }
     ]
   },
   {
@@ -780,8 +779,8 @@ export const portfolioStories: Record<string, PortfolioStory> = {
       ]
     ],
     "engineering": [
-      "FastAPI provides the HTTP layer, modular parsers support different sources, and FFmpeg handles remuxing and media processing. The current repository documents PostgreSQL and MySQL support, Redis rate limiting and JWT/OAuth2 authentication. Docker Compose supports repeatable deployment.",
-      "FastAPI 提供 HTTP 接口，模块化解析器适配不同来源，FFmpeg 负责封装转换及媒体处理。当前仓库文档包含 PostgreSQL、MySQL 支持、Redis 限流及 JWT/OAuth2 认证，并通过 Docker Compose 支持可重复部署。"
+      "FastAPI provides the HTTP layer, modular parsers support different sources, and FFmpeg handles remuxing and media processing. The service provides PostgreSQL and MySQL support, Redis rate limiting and JWT/OAuth2 authentication. Docker Compose supports repeatable deployment.",
+      "FastAPI 提供 HTTP 接口，模块化解析器适配不同来源，FFmpeg 负责封装转换及媒体处理。服务支持 PostgreSQL、MySQL 支持、Redis 限流及 JWT/OAuth2 认证，并通过 Docker Compose 支持可重复部署。"
     ],
     "related": [
       "tubesavely",
