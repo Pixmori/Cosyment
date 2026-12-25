@@ -14,6 +14,11 @@ export type BlogPost = {
   readingTime: string;
   featured: boolean;
   content: string;
+  topic?: string;
+  cover?: string;
+  coverAlt?: string;
+  updated?: string;
+  sources?: string[];
 };
 
 const CONTENT_ROOT = join(process.cwd(), "content", "blog");
@@ -26,6 +31,12 @@ function unquote(value: string): string {
   return trimmed.replace(/^['"]|['"]$/g, "");
 }
 
+function parseSources(value?: string): string[] {
+  try {
+    const parsed: unknown = JSON.parse(value ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string" && /^https:\/\//.test(item)) : [];
+  } catch { return []; }
+}
 function parsePost(filePath: string, locale: BlogLocale, slug: string): BlogPost {
   const raw = readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -61,6 +72,11 @@ function parsePost(filePath: string, locale: BlogLocale, slug: string): BlogPost
     tags,
     readingTime: unquote(fields.readingTime),
     featured: fields.featured === "true",
+    topic: fields.topic ? unquote(fields.topic) : undefined,
+    cover: fields.cover && /^(https:\/\/|\/(?!\/))/.test(unquote(fields.cover)) ? unquote(fields.cover) : undefined,
+    coverAlt: fields.coverAlt ? unquote(fields.coverAlt) : undefined,
+    updated: fields.updated ? unquote(fields.updated) : undefined,
+    sources: parseSources(fields.sources),
     content: match[2].trim()
   };
 }
@@ -77,6 +93,7 @@ export function getPost(locale: BlogLocale, slug: string): BlogPost | undefined 
   return getPosts(locale).find((post) => post.slug === slug);
 }
 
-export function getBlogSlugs(): { slug: string }[] {
-  return getPosts("en").map(({ slug }) => ({ slug }));
+export function getBlogSlugs(locale: BlogLocale = "en"): { slug: string }[] {
+  return getPosts(locale).map(({ slug }) => ({ slug }));
 }
+

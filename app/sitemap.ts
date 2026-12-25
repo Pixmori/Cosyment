@@ -63,33 +63,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       alternates: { languages: { en: "https://cosyment.com/blog", "zh-CN": "https://cosyment.com/zh/blog" } }
     },
-    ...getPosts("en").flatMap(({ slug, date }) => [
-      {
-        url: `https://cosyment.com/blog/${slug}`,
-        lastModified: new Date(`${date}T12:00:00Z`),
-        changeFrequency: "yearly" as const,
+    ...(["en", "zh"] as const).flatMap(locale => getPosts(locale).map(post => {
+      const path = locale === "zh" ? "/zh/blog/" : "/blog/";
+      const other = locale === "zh" ? "en" : "zh";
+      const translated = getPosts(other).some(p => p.slug === post.slug);
+      return {
+        url: `https://cosyment.com${path}${post.slug}`,
+        lastModified: new Date(`${post.updated ?? post.date}T12:00:00Z`),
+        changeFrequency: "monthly" as const,
         priority: 0.75,
-        alternates: {
-          languages: {
-            en: `https://cosyment.com/blog/${slug}`,
-            "zh-CN": `https://cosyment.com/zh/blog/${slug}`
-          }
-        }
-      },
-      {
-        url: `https://cosyment.com/zh/blog/${slug}`,
-        lastModified: new Date(`${date}T12:00:00Z`),
-        changeFrequency: "yearly" as const,
-        priority: 0.7,
-        alternates: {
-          languages: {
-            en: `https://cosyment.com/blog/${slug}`,
-            "zh-CN": `https://cosyment.com/zh/blog/${slug}`
-          }
-        }
-      }
-    ])
+        alternates: { languages: {
+          ...(locale === "en" || translated ? { en: `https://cosyment.com/blog/${post.slug}` } : {}),
+          ...(locale === "zh" || translated ? { "zh-CN": `https://cosyment.com/zh/blog/${post.slug}` } : {})
+        } }
+      };
+    }))
   ];
 
   return [...homePages, ...projectPages, ...blogPages];
 }
+

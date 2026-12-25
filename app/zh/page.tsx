@@ -1,8 +1,10 @@
+import { getPosts } from "../_lib/blog";
+import { brandTitle, brandDescription } from "../_lib/editorial";
 import type { Metadata } from "next";
 import HomePage from "../_components/home-page";
 
-const title = "Pixmori – 独立开发者与开源项目";
-const description = "了解 Pixmori 的独立软件项目：Android 与 Flutter 应用、Kotlin 与 TypeScript 开发、Modelify AI 产品及开源工具。";
+const title = brandTitle.zh;
+const description = brandDescription.zh;
 
 export const metadata: Metadata = {
   title,
@@ -16,5 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function ChineseHome() {
-  return <HomePage initialLang="zh" />;
+  return <HomePage initialLang="zh" posts={getPosts("zh").map(({ content, ...summary }) => summary)} />;
 }
+

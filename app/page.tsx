@@ -1,8 +1,10 @@
+import { getPosts } from "./_lib/blog";
+import { brandTitle, brandDescription } from "./_lib/editorial";
 import type { Metadata } from "next";
 import HomePage from "./_components/home-page";
 
-const title = "Cosyment | Pixmori – Independent Developer & Open Source";
-const description = "Explore Pixmori’s independent software projects: Android and Flutter apps, Kotlin and TypeScript development, AI products including Modelify, and open-source tools.";
+const title = brandTitle.en;
+const description = brandDescription.en;
 
 export const metadata: Metadata = {
   title,
@@ -16,5 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomePage initialLang="en" />;
+  return <HomePage initialLang="en" posts={getPosts("en").map(({ content, ...summary }) => summary)} />;
 }
+
