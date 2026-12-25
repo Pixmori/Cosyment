@@ -58,7 +58,7 @@ export function BlogIndex({ locale, posts }: { locale: BlogLocale; posts: BlogPo
         <section className="blog-index-hero">
           <div className="section-kicker"><span>04</span>{isZh ? "科技与互联网观察" : "AI / TECHNOLOGY / INTERNET"}</div>
           <div className="blog-index-heading">
-            <div><h1>{isZh ? <>观察科技，<br/><em>理解变化。</em></> : <>Explore tech.<br/><em>See what’s next.</em></em></>}</h1></div>
+            <div><h1>{isZh ? <>观察科技，<br/><em>理解变化。</em></> : <>Explore tech.<br/><em>See what’s next.</em></>}</h1></div>
             <p>{isZh ? "关注 AI、科技、互联网、数字产品和未来趋势，也记录独立开发的真实经验。" : "Independent perspectives on AI, technology, the internet, digital products and what comes next, alongside practical developer notes."}</p>
           </div>
           <div className="blog-index-bottom"><span>{isZh ? "持续更新" : "INDEPENDENT PERSPECTIVES"}</span><span>{String(posts.length).padStart(2, "0")} {isZh ? "篇文章" : "PUBLISHED ARTICLES"}</span></div>
