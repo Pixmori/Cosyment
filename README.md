@@ -226,3 +226,8 @@ No open-source license has been specified yet. Unless a license is added to this
   <strong>Independent by choice. Building with intent.</strong><br />
   © Cosyment
 </p>
+
+
+## Editorial
+
+Cosyment covers AI, technology, the internet, and digital products alongside independent development. See [editorial workflow](docs/EDITORIAL.md) for article metadata, bilingual publishing, and RSS.
